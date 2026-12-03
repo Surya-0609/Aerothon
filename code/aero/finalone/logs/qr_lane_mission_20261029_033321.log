@@ -1,0 +1,4 @@
+03:33:21.896 INFO gimbal confirmed: pitch 0.0 deg (target 0.0 deg)
+03:33:36.272 INFO loading YOLO model C:\Users\jayas\Downloads\aero\finalone\best.pt
+03:33:36.335 INFO CUDA not available - YOLO on CPU
+03:33:36.850 INFO camera test: q in the window = quit

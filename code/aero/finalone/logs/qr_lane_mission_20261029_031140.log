@@ -1,0 +1,4 @@
+03:11:42.729 INFO gimbal confirmed: pitch -1.0 deg (target 0.0 deg)
+03:11:46.043 INFO loading YOLO model C:\Users\jayas\Downloads\aero\finalone\best.pt
+03:11:47.963 INFO YOLO on GPU: NVIDIA GeForce RTX 3050 6GB Laptop GPU
+03:11:48.851 INFO camera test: q in the window = quit

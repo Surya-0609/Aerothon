@@ -1,0 +1,41 @@
+02:28:25.285 INFO config: {"conn": "udpout:192.168.144.12:19856", "camera": "rtsp://192.168.144.25:8554/main.264", "frame_width": 1280, "frame_height": 720, "loop_video": false, "model": "C:\\Users\\jayas\\Downloads\\aero\\finalone\\best.pt", "imgsz": 640, "conf": 0.3, "ref": "C:\\Users\\jayas\\Downloads\\aero\\finalone\\target_ref_hybrid.npz", "register_timeout_s": 20.0, "calib": "C:\\Users\\jayas\\Downloads\\aero\\finalone\\a8mini_calib.json", "qr_size_m": 0.4, "max_reproj_px": 5.0, "max_height_err": 0.4, "image_rotated_180": false, "cam_offset_fwd_m": 0.0, "cam_offset_right_m": 0.0, "set_gimbal": true, "gimbal_pitch_deg": -90.0, "alt": 5.0, "alt_hold_tol_m": 0.3, "loop_hz": 10.0, "max_frame_age": 0.3, "max_result_age": 0.6, "camera_lost_abort_s": 5.0, "vision_lost_abort_s": 5.0, "hb_timeout": 2.5, "pos_timeout": 1.0, "link_lost_abort_s": 5.0, "preflight_camera_timeout": 30.0, "lost_results": 5, "ema_alpha": 0.5, "search_timeout_s": 10.0, "kp": 0.4, "deadband_m": 0.05, "max_speed": 0.4, "accel": 0.4, "align_radius_m": 0.13, "align_results": 10, "align_timeout_s": 30.0, "realign_radius_m": 0.4, "hold_time_s": 0.0, "done_hold_s": 3.0, "end_action": "hold", "abort_action": "land", "log_dir": "C:\\Users\\jayas\\Downloads\\aero\\finalone\\logs", "record": "", "record_video": true, "display": true, "wait_go": true, "dry_run": false, "register_settle_s": 4.0, "start_hover_s": 3.0, "register_dist_m": 1.0, "check_dist_m": 2.0, "retry_dist_m": 1.0, "checks": 2, "check_s": 4.0, "forward_speed": 0.3, "move_timeout_s": 20.0, "exclude_radius_m": 0.8, "drop_alt_m": 2.0, "descend_speed": 0.3, "alt_tol_m": 0.15, "descend_timeout_s": 30.0, "drop_hold_s": 3.0, "hover_s": 3.0, "servo_num": 9, "lower_time_s": 40.0, "settle_s": 5.0, "raise_time_s": 40.0, "gimbal_check_s": 1.0, "gimbal_lost_abort_s": 5.0, "bench_forward_camera": false, "fence_latlon": [[11.0788788, 76.9888064], [11.0788788, 76.988898], [11.0788339, 76.988898], [11.0788339, 76.9888064]], "lanes": 2, "waypoint_spacing_m": 1.0, "lane_end_inset_m": 1.0, "max_start_dist_m": 20.0, "plan_dir": "C:\\Users\\jayas\\Downloads\\aero\\finalone\\plan", "transit_speed": 0.5, "lane_speed": 0.5, "wp_accept_m": 0.4, "wp_arrive_m": 0.25, "wp_timeout_s": 20.0, "trigger_results": 2, "trigger_radius_m": 1.0, "qr_in_fence_margin_m": 0.5, "stop_s": 1.0, "approach_speed": 0.4, "approach_radius_m": 0.3, "approach_timeout_s": 20.0, "reject_radius_m": 1.0, "max_checks": 10, "return_speed": 0.5, "return_tol_m": 0.3, "return_timeout_s": 30.0, "fence_margin_m": 2.0, "max_dist_from_home_m": 40.0, "poshold_fail_action": "land", "throttle_channel": 3, "require_throttle_low": true, "throttle_low_max_pwm": 1150, "throttle_centre_min_pwm": 1400, "throttle_centre_max_pwm": 1600, "dry_run_start_latlon": [], "dry_run_heading_deg": -1.0}
+02:28:25.285 WARNING *** --fly: MAVLink commands WILL be sent to the vehicle ***
+02:28:25.285 INFO STATE PREFLIGHT: *** LIVE: --fly ***
+02:28:27.164 INFO gimbal confirmed: pitch -88.5 deg (target -90.0 deg)
+02:28:33.608 INFO loading YOLO model C:\Users\jayas\Downloads\aero\finalone\best.pt
+02:28:35.855 INFO YOLO on GPU: NVIDIA GeForce RTX 3050 6GB Laptop GPU
+02:28:37.181 INFO YOLO loaded and warmed up in 10.0 s
+02:28:37.181 INFO opening camera 'rtsp://192.168.144.25:8554/main.264'
+02:28:40.311 INFO camera OK: 36.0 fps, frame 1280x720
+02:28:40.311 INFO camera matrix scaled to 1280x720: fx 722  fy 724  cx 642  cy 370.  A 0.4 m QR at 5.0 m = 58 px wide
+02:28:40.341 INFO YOLO on the stream: 31 ms per frame
+02:28:40.345 INFO recording raw camera video to C:\Users\jayas\Downloads\aero\finalone\logs\qr_lane_mission_20261029_022825_raw.mp4 at 36 fps
+02:28:40.349 INFO recording overlay video to C:\Users\jayas\Downloads\aero\finalone\logs\qr_lane_mission_20261029_022825_overlay.mp4 at 10 fps
+02:28:40.349 INFO recording from now on (pre-flight, wait for GO, flight)
+02:28:48.338 INFO log lines are also sent to Mission Planner (Messages tab)
+02:28:49.355 INFO battery before takeoff: 15.54 V
+02:28:49.835 INFO spool servo 9 OK: neutral accepted, FC output 1500
+02:28:49.837 INFO gimbal: re-commanding pitch -90.0 deg every 1.0 s for the whole flight
+02:28:50.247 INFO plan: fence 10.0 x 5.0 m, 2 lanes 2.50 m apart; camera sees the whole QR up to 2.28 m to each side at 5.0 m (needed 1.25 m)
+02:28:50.247 INFO plan: 33 waypoints, 28.6 m, about 57 s of flying; take-off point 9.0 m from the fence
+02:28:50.297 INFO plan written to C:\Users\jayas\Downloads\aero\finalone\plan (qr_lane_mission.waypoints, qr_lane_fence.waypoints, qr_lane_waypoints.csv, qr_lane_plan.png)
+02:29:09.347 INFO plan: fence 10.0 x 5.0 m, 2 lanes 2.50 m apart; camera sees the whole QR up to 2.28 m to each side at 5.0 m (needed 1.25 m)
+02:29:09.347 INFO plan: 33 waypoints, 29.0 m, about 58 s of flying; take-off point 9.4 m from the fence
+02:29:09.373 INFO plan written to C:\Users\jayas\Downloads\aero\finalone\plan (qr_lane_mission.waypoints, qr_lane_fence.waypoints, qr_lane_waypoints.csv, qr_lane_plan.png)
+02:29:09.376 INFO GO: re-check OK
+02:29:09.376 INFO recording overlay video to C:\Users\jayas\Downloads\aero\finalone\logs\qr_lane_mission_20261029_022825_overlay.mp4 at 10 fps
+02:29:09.383 INFO plan: fence 10.0 x 5.0 m, 2 lanes 2.50 m apart; camera sees the whole QR up to 2.28 m to each side at 5.0 m (needed 1.25 m)
+02:29:09.383 INFO plan: 33 waypoints, 29.0 m, about 58 s of flying; take-off point 9.4 m from the fence
+02:29:09.411 INFO plan written to C:\Users\jayas\Downloads\aero\finalone\plan (qr_lane_mission.waypoints, qr_lane_fence.waypoints, qr_lane_waypoints.csv, qr_lane_plan.png)
+02:29:09.411 INFO STATE PREFLIGHT -> TAKEOFF: preflight OK
+02:29:16.523 INFO STATE TAKEOFF -> START_HOVER: airborne at 4.8 m, hovering 3.0 s
+02:29:19.528 INFO STATE START_HOVER -> WP: hovered 3.0 s - WP 1: 1.0 m forward
+02:29:26.528 INFO WP 1: end of register reached
+02:29:26.529 INFO STATE WP -> REGISTER: WP 1 (1.0 m forward) - hovering 4.0 s, then registering the QR below
+02:29:30.626 INFO register: hovered 4.0 s at 4.8 m - collecting views
+02:29:31.643 INFO reference QR (25x25 modules) saved to C:\Users\jayas\Downloads\aero\finalone\logs\reference_20261029_022931.npz (+ .png, .jpg)
+02:29:31.643 INFO registered QR at fwd +2.24 m, right -0.40 m -> N -0.51, E 3.03
+02:29:31.646 INFO STATE REGISTER -> WP: QR registered - WP 2: transit to lane 1
+02:29:50.026 WARNING PILOT TOOK OVER (Mode is LAND, expected GUIDED). Script stopped, no more commands sent.
+02:29:50.031 INFO raw video saved: C:\Users\jayas\Downloads\aero\finalone\logs\qr_lane_mission_20261029_022825_raw.mp4 (1706 frames)
+02:29:50.276 INFO per-frame log: C:\Users\jayas\Downloads\aero\finalone\logs\qr_lane_mission_20261029_022825.csv

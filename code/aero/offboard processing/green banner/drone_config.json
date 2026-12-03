@@ -1,0 +1,125 @@
+{
+  "_readme": "drone section -> every script that flies (drone_control.py, takeoff_hover_land.py, ...). takeoff_hover_land / takeoff_forward_land sections -> those test scripts (CLI flags override them). Check edits with: python drone_control.py",
+
+  "drone": {
+    "conn": "udpout:192.168.144.12:19856",
+    "heartbeat_wait_s": 20.0,
+    "gcs_heartbeat_hz": 1.0,
+
+    "global_position_hz": 5.0,
+    "gps_raw_hz": 2.0,
+    "local_position_hz": 10.0,
+
+    "hb_timeout": 2.5,
+    "pos_timeout": 1.0,
+
+    "gps_min_fix": 3,
+    "gps_min_sats": 10,
+    "gps_timeout_s": 60.0,
+
+    "mode_change_timeout_s": 5.0,
+    "arm_timeout_s": 10.0,
+    "takeoff_timeout_s": 30.0,
+    "takeoff_reached_frac": 0.95,
+    "land_timeout_s": 90.0,
+
+    "dry_run_print_period": 1.0
+  },
+
+  "ground_banner": {
+    "_limits": {
+      "_note": "Allowed ranges, checked at start-up (ground_banner_pass.py refuses the config otherwise). Notes only - not read as settings.",
+      "gimbal_pitch_deg": "-90 .. -20 (negative = looking down; -45 = design value)",
+      "banner_width_m / banner_depth_m": "0 < depth <= width (real banner size, metres)",
+      "size_check": "true / false - reject green blobs whose size on the ground is not the banner's",
+      "size_tol_frac": "0.1 .. 1.0 (0.4 = measured size may be 40 % off)",
+      "alt": "1.0 .. 5.0 m",
+      "pass_alt": "1.5 .. alt",
+      "descend_speed": "0 < x <= 0.5 m/s",
+      "search_speed / pass_speed / min_pass_speed / approach_speed / backup_speed / offset_speed": "0 < x <= 1.0 m/s",
+      "max_vy": "0 .. 1.0 m/s",
+      "search_max_dist": "0 < x <= 10 m",
+      "max_total_dist": "> search_max_dist and <= 15 m",
+      "pass_beyond_m": "0 .. 3 m",
+      "offset_dist_m": "0 .. 3 m",
+      "offset_left_deg": "-90 .. 90",
+      "too_close_m / align_dist_m": "0.5 <= too_close_m < align_dist_m <= max_ground_range_m (same for low_too_close_m / low_align_dist_m)",
+      "approach_tol_m": "0 < x < align_dist_m - too_close_m (and < low_align_dist_m - low_too_close_m)",
+      "align_tol_m / arrive_tol_m / alt_tol_m": "> 0",
+      "end_action": "\"land\" or \"hold\""
+    },
+    "camera": "rtsp://192.168.144.25:8554/main.264",
+    "detector_config": "ground_banner_detector.json",
+    "calib": "../../a8mini_calib.json",
+    "gimbal_pitch_deg": -20.0,
+    "banner_width_m": 0.90,
+    "banner_depth_m": 0.45,
+    "size_check": true,
+    "size_tol_frac": 0.4,
+    "camera_hfov_deg": 81.0,
+
+    "alt": 5.0,
+    "mission_timeout_s": 120.0,
+    "vx_accel": 0.3,
+    "vy_accel": 0.5,
+
+    "offset_dist_m": 1.5,
+    "offset_left_deg": 45.0,
+    "offset_speed": 0.3,
+    "offset_timeout_s": 20.0,
+
+    "search_speed": 0.8,
+    "search_max_dist": 5.0,
+    "max_ground_range_m": 10.0,
+    "pos_ema_alpha": 0.3,
+
+    "align_dist_m": 5.0,
+    "approach_tol_m": 0.25,
+    "too_close_m": 2.5,
+    "low_align_dist_m": 2.0,
+    "low_too_close_m": 1.0,
+    "approach_speed": 0.3,
+    "backup_speed": 0.2,
+    "kp_approach": 0.5,
+    "approach_timeout_s": 30.0,
+
+    "kp_vy": 0.6,
+    "max_vy": 0.3,
+    "align_deadband_m": 0.03,
+    "align_tol_m": 0.10,
+    "align_frames": 10,
+    "align_timeout_s": 18.0,
+
+    "pass_alt": 2.0,
+    "descend_speed": 0.3,
+    "kp_alt": 0.6,
+    "alt_tol_m": 0.10,
+    "descend_timeout_s": 20.0,
+
+    "pass_speed": 0.8,
+    "pass_beyond_m": 1.0,
+    "kp_pass": 0.8,
+    "min_pass_speed": 0.1,
+    "arrive_tol_m": 0.15,
+    "pass_timeout_s": 30.0,
+    "max_total_dist": 10.0,
+
+    "done_hold_s": 1.0,
+    "end_action": "land",
+    "display": true
+  },
+
+  "takeoff_hover_land": {
+    "alt": 2.0,
+    "hover": 10.0
+  },
+
+  "takeoff_forward_land": {
+    "alt": 2.0,
+    "forward": 2.0,
+    "speed": 0.5,
+    "pause": 3.0,
+    "move_tol": 0.15,
+    "move_timeout_s": 25.0
+  }
+}

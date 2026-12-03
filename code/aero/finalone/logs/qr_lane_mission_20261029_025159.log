@@ -1,0 +1,4 @@
+02:52:07.762 WARNING gimbal NOT confirmed at pitch -90.0 deg in 8 s (last reported: no reply). Check the HM30 link, or set it in the SIYI app.
+02:52:11.331 INFO loading YOLO model C:\Users\jayas\Downloads\aero\finalone\best.pt
+02:52:13.254 INFO YOLO on GPU: NVIDIA GeForce RTX 3050 6GB Laptop GPU
+02:52:43.254 ERROR camera: no frame in 30.0 s (None)

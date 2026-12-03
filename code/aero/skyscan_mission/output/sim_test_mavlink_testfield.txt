@@ -1,0 +1,30 @@
+﻿
+== fake-MAVLink tests: fly_mission.py (separate process) <-> fake ArduCopter over TCP ==
+  full_mission    PASS  clearance   3.07 m  mission complete: ok, landed+disarmed: ok, ended in RTL: ok, zone detected+bypassed: ok, clearance: ok, in fence while searching: ok, log written: ok
+  pilot_takeover  PASS  clearance   5.15 m  takeover seen: ok, no cmds after: ok, pilot mode kept: ok
+  battery_low     PASS  clearance   3.07 m  battery -> RTL: ok
+  gps_fix_lost    PASS  clearance   3.87 m  gps abort: ok, no cmds after: ok, no mode sent: ok
+  camera_lost     PASS  clearance   3.63 m  camera -> LOITER: ok
+  ctrl_c          PASS  clearance   5.09 m  ctrl+c -> LOITER: ok
+  preflight_fail  PASS  clearance  38.17 m  refused, never armed: ok
+
+  --- full_mission: fly_mission.py decision summary ---
+   DECISIONS
+         6.67  CLIMB     phase     at search altitude 9.7 m, transit to lane 1
+        36.39  FOLLOW    map       zone 1 CONFIRMED after 3 frames at (24.0, 20.0)
+        36.42  FOLLOW    detected  red zone blocks the lane leg ahead -> STOP/HOVER
+        36.97  STOPPING  saved     path state: lane 1, point (18.12, 22.53), s=18.13, dir +1, sweep L->R
+        36.97  STOPPING  decide    zone offset +2.56 m -> RIGHT of image; zone RIGHT of image -> LEFT bypass
+        36.97  STOPPING  command   LEFT shift: vy = -1.00 m/s for 2.93 m (keep-out lateral extent + 0.5 m)
+        39.48  SHIFT     redo      keep-out grew: shift further to c = -3.02 m (same side)
+        40.36  SHIFT     shift     shift done at c = -2.88 m (position feedback) -> move parallel
+        51.51  PARALLEL  cleared   past the keep-out by >= 0.5 m and not seen ahead -> return to lane
+        55.01  RETURN    return    back on lane 1 at s = 30.14 -> continue the zigzag
+        55.01  RETURN    replan    from (30.1, 22.6) lane 1: 6 legs
+       142.95  FOLLOW    phase     exit point reached -> RTL
+     zones mapped: 1; stops: 1
+   log: C:\Users\jayas\Downloads\aero\skyscan_mission\output\fake_full_mission_log.csv
+  figure: C:\Users\jayas\Downloads\aero\skyscan_mission\output\fake_mavlink_full_mission.png
+FAKE-MAVLINK TESTS: PASSED
+
+ALL TESTS PASSED

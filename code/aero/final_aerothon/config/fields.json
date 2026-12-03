@@ -1,0 +1,46 @@
+{
+  "_readme": [
+    "Field profiles for the SkyScan zigzag (copied from skyscan_mission/config.py). Pick one with \"field\" in mission_config.json (section zigzag).",
+    "Corner order, seen from HOME looking into the field:  2 ---- 3 / 1 ---- 4  (1 = start edge LEFT corner, lane 1 starts at point 1; 4 = start edge RIGHT corner = the blue-banner corner).",
+    "FENCE_INPUT LOCAL: corners in metres (x = North-ish along FIELD_X_HEADING_DEG, y = 90 deg left of x) relative to the LOCAL frame anchored at HOME_LAT/HOME_LON (HOME_LOCAL_M = where that point is in the frame). LATLON: corners as [lat, lon].",
+    "HOME_LAT / HOME_LON here only anchor the field on the map. The real home of the flight is where the drone is powered up / armed (ArduPilot HOME); RTL returns there.",
+    "New field: copy 'test', give it a name, type the 4 corners [lat, lon] in order 1-2-3-4 and HOME_LAT / HOME_LON near the field, and select it in mission_config.json."
+  ],
+
+    "competition": {
+    "_note": "Management points. HOME = the reference QR point (near take-off).",
+    "HOME_LAT": 13.1705950, "HOME_LON": 77.5331448,
+    "FENCE_INPUT": "LATLON",
+    "FENCE": [[13.1704983, 77.5330067], [13.1705532, 77.5328524], [13.1707569, 77.5329316], [13.1707047, 77.5330657]],
+    "FENCE_LOCAL_M": [],
+    "HOME_LOCAL_M": [-15.0, 15.0],
+    "FIELD_X_HEADING_DEG": 0.0
+  },
+
+  "old": {
+    "HOME_LAT": 11.0794052, "HOME_LON": 76.9880784,
+    "FENCE_INPUT": "LATLON",
+    "FENCE_LOCAL_M": [[0.0, 30.0], [40.0, 30.0], [40.0, 0.0], [0.0, 0.0]],
+    "FENCE": [[11.0795499,	76.9879490	], [11.0799095,	76.9879490], [11.0799095,	76.9882236	], [11.0795499,	76.9882236	]],
+    "HOME_LOCAL_M": [-15.0, 15.0],
+    "FIELD_X_HEADING_DEG": 0.0
+  },
+
+  "small": {
+    "HOME_LAT": 11.0788393, "HOME_LON": 76.9887181,
+    "FENCE_INPUT": "LATLON",
+    "FENCE": [[11.0788708, 76.9887556], [11.0788814, 76.9888642], [11.0788327, 76.9888723], [11.0788241, 76.9887637]],
+    "FENCE_LOCAL_M": [],
+    "HOME_LOCAL_M": [-15.0, 15.0],
+    "FIELD_X_HEADING_DEG": 0.0
+  },
+
+  "test": {
+    "HOME_LAT": 11.0768177, "HOME_LON": 76.9868016,
+    "FENCE_INPUT": "LATLON",
+    "FENCE": [[11.07670381, 76.98697381], [11.07634823, 76.98702654], [11.07630942, 76.98675479], [11.07666500, 76.98670206]],
+    "FENCE_LOCAL_M": [[0.0, 30.0], [40.0, 30.0], [40.0, 0.0], [0.0, 0.0]],
+    "HOME_LOCAL_M": [-15.26, 13.21],
+    "FIELD_X_HEADING_DEG": 171.72
+  }
+}

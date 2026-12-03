@@ -1,0 +1,106 @@
+{
+  "_readme": "All settings of the final QR mission. drone = MAVLink link, telemetry, GPS gate, timeouts (all scripts). spool = payload spool servo (spool_servo.py, the mission, test_match_drop.py). final_qr_mission = route, QR, alignment, safety (final_qr_mission.py, test_match_drop.py). A key left out keeps its built-in default; a misspelt key is an error. Command-line flags (e.g. --alt 2) override this file for one run. Check: python drone_control.py / python spool_servo.py --show-config / python final_qr_mission.py --help",
+
+  "drone": {
+    "conn": "udpout:192.168.144.12:19856",
+    "heartbeat_wait_s": 20.0,
+    "gcs_heartbeat_hz": 1.0,
+
+    "global_position_hz": 5.0,
+    "gps_raw_hz": 2.0,
+    "local_position_hz": 10.0,
+
+    "hb_timeout": 2.5,
+    "pos_timeout": 1.0,
+
+    "gps_min_fix": 3,
+    "gps_min_sats": 10,
+    "gps_timeout_s": 60.0,
+
+    "mode_change_timeout_s": 10.0,
+    "arm_timeout_s": 10.0,
+    "takeoff_timeout_s": 30.0,
+    "takeoff_reached_frac": 0.95,
+    "land_timeout_s": 90.0,
+    "rtl_timeout_s": 120.0,
+
+    "dry_run_print_period": 1.0
+  },
+
+  "spool": {
+    "servo_num": 9,
+
+    "pwm_neutral": 1500,
+    "pwm_down": 2000,
+    "pwm_up": 1000,
+    "pwm_min": 1000,
+    "pwm_max": 2000,
+
+    "lower_time_s": 80.0,
+    "settle_s": 5.0,
+    "raise_time_s": 50.0,
+    "max_run_s": 90.0,
+
+    "hb_max_age_s": 2.0,
+    "ack_timeout_s": 0.7,
+    "ack_tries": 3,
+    "test_step_s": 2.0
+  },
+
+  "final_qr_mission": {
+    "camera": "rtsp://192.168.144.25:8554/main.264",
+    "qr_size_m": 0.40,
+    "alt": 5.0,
+
+    "start_hover_s": 3.0,
+    "register_dist_m": 2.0,
+    "register_settle_s": 5.0,
+    "register_timeout_s": 10.0,
+    "check_dist_m": 2.0,
+    "retry_dist_m": 1.0,
+    "checks": 2,
+    "check_s": 5.0,
+    "forward_speed": 0.5,
+    "move_timeout_s": 20.0,
+    "exclude_radius_m": 0.8,
+
+    "align_radius_m": 0.13,
+    "align_results": 10,
+    "align_timeout_s": 20.0,
+    "realign_radius_m": 0.4,
+    "hover_s": 3.0,
+    "search_timeout_s": 10.0,
+
+    "drop_alt_m": 2.0,
+    "drop_hold_s": 5.0,
+    "descend_speed": 0.3,
+    "alt_tol_m": 0.15,
+    "descend_timeout_s": 30.0,
+
+    "kp": 0.4,
+    "deadband_m": 0.05,
+    "max_speed": 0.4,
+    "accel": 0.4,
+    "ema_alpha": 0.5,
+    "lost_results": 5,
+    "loop_hz": 10.0,
+
+    "conf": 0.3,
+    "max_reproj_px": 5.0,
+    "max_height_err": 0.4,
+    "set_gimbal": true,
+    "gimbal_pitch_deg": -90.0,
+    "image_rotated_180": false,
+    "cam_offset_fwd_m": 0.0,
+    "cam_offset_right_m": 0.0,
+
+    "abort_action": "land",
+    "max_frame_age": 0.3,
+    "max_result_age": 0.6,
+    "camera_lost_abort_s": 10.0,
+    "vision_lost_abort_s": 5.0,
+    "link_lost_abort_s": 5.0,
+    "preflight_camera_timeout": 30.0,
+    "display": true
+  }
+}

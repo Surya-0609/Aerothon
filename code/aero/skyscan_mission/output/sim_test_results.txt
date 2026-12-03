@@ -1,0 +1,141 @@
+
+== pixel -> ground unit tests (1920x1080, real calibration incl. distortion) ==
+  test                             result           centre err m corner err m
+  nadir centre                     full OK                 0.003        0.003
+  offset + rotated 25              full OK                 0.008        0.016
+  yaw 30 deg                       partial OK              0.007        0.009
+  12 m AGL corner of image         partial OK              0.049        0.061
+  tilt r5 p-4, unstabilised        full OK                 0.003        0.006
+  8 m AGL                          full OK                 0.003        0.007
+  partial: top edge                partial OK              0.004        0.006
+  partial: right edge              partial OK              0.007        0.007
+  partial: 45 deg corner           partial OK              0.009        0.012
+  pose buffer closest-in-time      OK                      0.000        0.000
+  abort: too close to the zone     LOITER OK               0.000        0.000
+  abort: beyond max distance       LOITER OK               0.000        0.000
+  abort: above max altitude        LOITER OK               0.000        0.000
+  abort: waypoint timeout          LOITER OK               0.000        0.000
+UNIT TESTS: PASSED
+
+== edge cases ==
+  case                             result   side           stops  clear_m  fence_m  cov_%  raw_%  blocked  time_s  checks
+  lane1_centre                     RTL      RIGHT              1     3.50     2.69   98.3   98.3        -   161.1  PASS
+  last_lane_centre                 RTL      LEFT(pre)          0     3.31     2.69   98.8   98.8        -   163.8  PASS
+  start_of_first_lane              RTL      ROUTE,ROUTE        2     3.03     2.99   99.5   99.0      [1]   153.9  PASS
+  first_lane_start_sliver          RTL      ROUTE,ROUTE,RO     3     3.09     2.99  100.0  100.0      [1]   152.0  PASS
+  lane1_end                        RTL      RIGHT,RIGHT(pr     1     3.50     2.69   99.1   97.9      [1]   176.4  PASS
+  lane_turn_north                  RTL      LEFT,LEFT(pre)     1     3.12     2.69   99.9   99.9   [1, 2]   168.0  PASS
+  lane_turn_south                  RTL      LEFT(pre)          0     3.16     2.69   99.1   99.1   [2, 3]   153.8  PASS
+  near_west_fence                  RTL      RIGHT              1     3.51     2.69   99.9   99.9        -   153.1  PASS
+  near_east_fence                  RTL      LEFT               1     3.53     2.69   99.9   99.9        -   153.2  PASS
+  neither_side_fits                RTL      SKIP               1     3.96     2.67   48.1   47.1      [1]    38.9  PASS
+  straddle_lanes_1_2               RTL      LEFT,RIGHT(pre     1     3.51     2.69  100.0  100.0        -   159.9  PASS
+  straddle_lanes_2_3               RTL      LEFT,RIGHT(pre     1     3.23     2.69  100.0  100.0        -   163.8  PASS
+  partly_outside_west              RTL      -                  0     6.30     2.69  100.0  100.0        -   148.6  PASS
+  partly_outside_north             RTL      -                  0     3.16     2.69  100.0  100.0      [2]   146.8  PASS
+  under_exit_rtl_line              RTL      LEFT(pre)          0     3.08     2.69  100.0  100.0      [2]   160.1  PASS
+  corner_first_sight_45            RTL      LEFT               1     3.19     2.69  100.0  100.0        -   158.7  PASS
+  false_red_objects                RTL      RIGHT(pre)         0     3.07     2.69  100.0  100.0        -   159.2  PASS
+  glare_mid_bypass                 RTL      RIGHT              1     3.50     2.69   98.3   98.3        -   161.1  PASS
+  detour_toward_unsearched_lane    RTL      LEFT,RIGHT(pre     1     3.35     2.69  100.0  100.0        -   159.3  PASS
+  detection_during_detour          RTL      RIGHT              1     3.62     2.69   97.4   97.4        -   162.6  PASS
+  false_square_tarp_near_zone      RTL      RIGHT,RIGHT(pr     1     3.62     1.93   90.1   90.1        -   196.8  PASS
+  shadow_red                       RTL      LEFT(pre)          0     3.10     2.69  100.0  100.0        -   163.1  PASS
+  sunlit_washed_red                RTL      LEFT(pre)          0     3.18     2.69  100.0  100.0        -   163.1  PASS
+  gps_drift_0p5m                   RTL      LEFT               1     3.54     2.66   99.9   99.9        -   158.4  PASS
+  tilted_unstabilised_gimbal       RTL      RIGHT(pre)         0     3.11     2.69  100.0  100.0        -   160.2  PASS
+  sweep_R_to_L_centre              RTL      RIGHT(pre)         0     3.21     2.69  100.0  100.0        -   162.9  PASS
+  field_rotated_30deg              RTL      LEFT(pre)          0     3.20     2.69  100.0  100.0        -   162.9  PASS
+  camera_dropout_3s                RTL      LEFT(pre)          0     3.10     2.69   99.1   99.1        -   166.2  PASS
+  camera_lost_on_lane              ABORT: c -                  0      inf     2.69   58.0   58.0        -    67.4  PASS
+      ABORT: camera lost and the next leg is not over mapped, red-zone-free ground
+  camera_lost_on_exit_leg          RTL      -                  0      inf     2.69  100.0  100.0        -   149.1  PASS
+  no_zone                          RTL      -                  0      inf     2.69  100.0  100.0        -   148.6  PASS
+  31/31 passed
+
+== grid of zone positions ==
+  case                             result   side           stops  clear_m  fence_m  cov_%  raw_%  blocked  time_s  checks
+  grid_x4_y2                       RTL      -                  0     3.47     2.69  100.0  100.0        -   148.6  PASS
+  grid_x4_y7.5                     RTL      -                  0     3.15     2.69   99.3   98.4      [3]   145.6  PASS
+  grid_x4_y11                      RTL      LEFT(pre)          0     3.53     2.69   97.5   97.5   [2, 3]   156.4  PASS
+  grid_x4_y15                      RTL      LEFT(pre),ROUT     1     3.12     2.69  100.0  100.0      [2]   167.4  PASS
+  grid_x4_y19                      RTL      ROUTE,RIGHT(pr     2     3.07     2.99  100.0  100.0   [1, 2]   152.9  PASS
+  grid_x4_y22.5                    RTL      ROUTE,ROUTE        2     3.10     2.99   99.4   98.9      [1]   152.8  PASS
+  grid_x4_y28                      RTL      -                  0     3.18     2.69  100.0  100.0        -   148.6  PASS
+  grid_x10_y2                      RTL      -                  0     3.63     2.69  100.0  100.0        -   148.6  PASS
+  grid_x10_y7.5                    RTL      LEFT(pre)          0     3.61     2.69   98.6   98.6        -   163.8  PASS
+  grid_x10_y11                     RTL      LEFT,RIGHT(pre     1     3.12     2.69  100.0  100.0        -   164.0  PASS
+  grid_x10_y15                     RTL      LEFT(pre)          0     3.02     2.69  100.0  100.0        -   164.9  PASS
+  grid_x10_y19                     RTL      LEFT,RIGHT(pre     1     3.34     2.69  100.0  100.0        -   160.8  PASS
+  grid_x10_y22.5                   RTL      RIGHT              1     3.59     2.69   98.0   98.0        -   162.0  PASS
+  grid_x10_y28                     RTL      -                  0     3.34     2.69  100.0  100.0        -   148.6  PASS
+  grid_x16_y2                      RTL      -                  0     3.22     2.69  100.0  100.0        -   148.6  PASS
+  grid_x16_y7.5                    RTL      LEFT(pre)          0     3.15     2.69   98.3   98.3        -   164.0  PASS
+  grid_x16_y11                     RTL      LEFT,RIGHT(pre     1     3.03     2.69  100.0  100.0        -   163.8  PASS
+  grid_x16_y15                     RTL      LEFT(pre)          0     3.15     2.69  100.0  100.0        -   164.9  PASS
+  grid_x16_y19                     RTL      LEFT,RIGHT(pre     1     3.53     2.69  100.0  100.0        -   160.4  PASS
+  grid_x16_y22.5                   RTL      RIGHT              1     3.65     2.69   97.5   97.5        -   162.5  PASS
+  grid_x16_y28                     RTL      -                  0     3.32     2.69  100.0  100.0        -   148.6  PASS
+  grid_x22_y2                      RTL      -                  0     3.25     2.69  100.0  100.0        -   148.6  PASS
+  grid_x22_y7.5                    RTL      LEFT(pre)          0     3.32     2.69   98.4   98.4        -   164.5  PASS
+  grid_x22_y11                     RTL      LEFT,RIGHT(pre     1     3.10     2.69  100.0  100.0        -   163.4  PASS
+  grid_x22_y15                     RTL      LEFT(pre)          0     3.15     2.69  100.0  100.0        -   163.8  PASS
+  grid_x22_y19                     RTL      LEFT,RIGHT(pre     1     3.32     2.69  100.0  100.0        -   161.5  PASS
+  grid_x22_y22.5                   RTL      RIGHT              1     3.58     2.69   97.5   97.5        -   162.3  PASS
+  grid_x22_y28                     RTL      -                  0     3.45     2.69  100.0  100.0        -   148.6  PASS
+  grid_x28_y2                      RTL      -                  0     3.27     2.69  100.0  100.0        -   148.6  PASS
+  grid_x28_y7.5                    RTL      LEFT(pre)          0     3.03     2.69   98.9   98.9        -   164.7  PASS
+  grid_x28_y11                     RTL      LEFT,RIGHT(pre     2     3.10     2.69  100.0  100.0        -   163.5  PASS
+  grid_x28_y15                     RTL      LEFT(pre)          0     3.11     2.69  100.0  100.0        -   163.5  PASS
+  grid_x28_y19                     RTL      LEFT,RIGHT(pre     1     3.50     2.69  100.0  100.0        -   162.0  PASS
+  grid_x28_y22.5                   RTL      RIGHT              1     3.57     2.69   97.7   97.7        -   162.1  PASS
+  grid_x28_y28                     RTL      -                  0     3.78     2.69  100.0  100.0        -   148.6  PASS
+  grid_x34_y2                      RTL      -                  0     3.24     2.69  100.0  100.0        -   148.6  PASS
+  grid_x34_y7.5                    RTL      LEFT(pre)          0     3.66     2.69   96.2   96.2      [3]   155.9  PASS
+  grid_x34_y11                     RTL      RIGHT(pre)         0     3.07     2.69  100.0  100.0   [2, 3]   155.2  PASS
+  grid_x34_y15                     RTL      -                  0     3.22     2.69  100.0  100.0      [2]   145.0  PASS
+  grid_x34_y19                     RTL      LEFT,LEFT(pre)     1     3.05     2.69   99.7   99.7   [1, 2]   175.4  PASS
+  grid_x34_y22.5                   RTL      RIGHT,RIGHT(pr     1     3.53     2.69   96.3   96.3      [1]   182.4  PASS
+  grid_x34_y28                     RTL      -                  0     3.18     2.69  100.0  100.0        -   148.6  PASS
+  grid_x38_y2                      RTL      -                  0     3.38     2.69  100.0  100.0        -   148.6  PASS
+  grid_x38_y7.5                    RTL      LEFT(pre)          0     3.77     2.69   98.0   98.0      [3]   155.3  PASS
+  grid_x38_y11                     RTL      ROUTE,RIGHT(pr     1     3.49     2.69  100.0  100.0   [2, 3]   151.6  PASS
+  grid_x38_y15                     RTL      -                  0     3.30     2.69  100.0  100.0      [2]   146.8  PASS
+  grid_x38_y19                     RTL      LEFT,LEFT(pre)     1     3.12     2.69  100.0  100.0   [1, 2]   170.0  PASS
+  grid_x38_y22.5                   RTL      RIGHT,RIGHT(pr     1     3.69     2.69   98.3   98.3      [1]   174.0  PASS
+  grid_x38_y28                     RTL      -                  0     3.95     2.69  100.0  100.0        -   148.6  PASS
+  49/49 passed
+  overlay figure: C:\Users\jayas\Downloads\aero\skyscan_mission\output\sim_grid_x10_y15.png  (clearance 3.02 m)
+  overlay figure: C:\Users\jayas\Downloads\aero\skyscan_mission\output\sim_start_of_first_lane.png  (clearance 3.03 m)
+  overlay figure: C:\Users\jayas\Downloads\aero\skyscan_mission\output\sim_grid_x16_y11.png  (clearance 3.03 m)
+  batch wall time 397 s
+
+== fake-MAVLink tests: fly_mission.py (separate process) <-> fake ArduCopter over TCP ==
+  full_mission    PASS  clearance   3.08 m  mission complete: ok, landed+disarmed: ok, ended in RTL: ok, zone detected+bypassed: ok, clearance: ok, in fence while searching: ok, log written: ok
+  pilot_takeover  PASS  clearance   4.00 m  takeover seen: ok, no cmds after: ok, pilot mode kept: ok
+  battery_low     PASS  clearance   4.06 m  battery -> RTL: ok
+  gps_fix_lost    PASS  clearance   4.08 m  gps abort: ok, no cmds after: ok, no mode sent: ok
+  camera_lost     PASS  clearance   3.51 m  camera -> LOITER: ok
+  ctrl_c          PASS  clearance   4.06 m  ctrl+c -> LOITER: ok
+  preflight_fail  PASS  clearance  37.60 m  refused, never armed: ok
+
+  --- full_mission: fly_mission.py decision summary ---
+   DECISIONS
+         6.61  CLIMB     phase     at search altitude 9.7 m, transit to lane 1
+        33.15  FOLLOW    map       zone 1 CONFIRMED after 3 frames at (24.0, 20.0)
+        33.23  FOLLOW    detected  red zone blocks the lane leg ahead -> STOP/HOVER
+        33.84  STOPPING  saved     path state: lane 1, point (18.27, 22.53), s=18.27, dir +1, sweep L->R
+        33.84  STOPPING  decide    zone offset +2.52 m -> RIGHT of image; zone RIGHT of image -> LEFT bypass
+        33.84  STOPPING  command   LEFT shift: vy = -1.00 m/s for 3.00 m (keep-out lateral extent + 0.5 m)
+        37.21  SHIFT     shift     shift done at c = -2.86 m (position feedback) -> move parallel
+        48.34  PARALLEL  cleared   past the keep-out by >= 0.5 m and not seen ahead -> return to lane
+        51.74  RETURN    return    back on lane 1 at s = 30.22 -> continue the zigzag
+        51.74  RETURN    replan    from (30.2, 22.7) lane 1: 7 legs
+       157.21  FOLLOW    phase     exit point reached -> RTL
+     zones mapped: 1; stops: 1
+   log: C:\Users\jayas\Downloads\aero\skyscan_mission\output\fake_full_mission_log.csv
+  figure: C:\Users\jayas\Downloads\aero\skyscan_mission\output\fake_mavlink_full_mission.png
+FAKE-MAVLINK TESTS: PASSED
+
+ALL TESTS PASSED
+exit=0

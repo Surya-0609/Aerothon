@@ -1,0 +1,22 @@
+description: Ultralytics YOLO26n model trained on dataset\data.yaml
+author: Ultralytics
+date: '2026-08-14T18:28:47.339188+05:30'
+version: 8.4.118
+license: AGPL-3.0 License (https://ultralytics.com/license)
+docs: https://docs.ultralytics.com
+stride: 32
+task: detect
+head: Detect
+batch: 1
+imgsz:
+- 640
+- 640
+names:
+  0: '------------------------------'
+  1: This dataset was exported via roboflow.com on September 17- 2023 at 1-19 PM GMT
+  2: qr code - v3 2023-09-15 11-55pm
+args:
+  batch: 1
+  quantize: null
+channels: 3
+end2end: false

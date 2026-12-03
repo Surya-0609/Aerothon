@@ -1,0 +1,11 @@
+{
+  "camera_index": 1,
+  "width": 1280,
+  "height": 720,
+  "model": "best_ncnn_model",
+  "imgsz": 640,
+  "conf": 0.30,
+  "ref": "target_ref.npz",
+  "shots": 8,
+  "show": true
+}

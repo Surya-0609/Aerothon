@@ -1,0 +1,12 @@
+07:35:10.931 INFO plan: fence 13.8 x 5.0 m; lane 1 8.0 m, 2 lanes 2.5 m apart (towards the fence centre); the camera shows 82 % of the fence (a whole 0.4 m QR, 2.28 m ahead / behind, 4.23 m to the sides at 5.0 m)
+07:35:10.940 INFO plan: WARNING: only 82 % of the fence is searched - move points 3 / 4, or change lanes / lane_spacing_m
+07:35:10.940 INFO plan: 6 waypoints, 22.5 m, about 45 s of flying; take-off point 3.0 m from the fence
+07:35:10.940 INFO take-off (simulated) at 11.0788686, 76.9887438, heading 90.4 deg
+07:35:10.940 INFO   WP   0 takeoff   N  +0.00 E  +0.00  11.0788686 76.9887438  stop
+07:35:10.940 INFO   WP   1 register  N  -0.01 E  +1.00  11.0788685 76.9887530  stop
+07:35:10.940 INFO   WP   2 transit   N  -0.03 E  +4.00  11.0788683 76.9887804  stop
+07:35:10.940 INFO   WP   3 lane1     N  -0.08 E +12.00  11.0788679 76.9888537  stop  search
+07:35:10.940 INFO   WP   4 change1   N  -2.58 E +11.98  11.0788454 76.9888535  stop  search
+07:35:10.940 INFO   WP   5 lane2     N  -2.53 E  +3.98  11.0788459 76.9887803  stop  search
+07:35:10.965 INFO plan written to C:\Users\jayas\Downloads\aero\finalone\plan (qr_lane_mission.waypoints, qr_lane_fence.waypoints, qr_lane_waypoints.csv, qr_lane_plan.png)
+07:35:10.965 INFO PLAN CHECK PASSED

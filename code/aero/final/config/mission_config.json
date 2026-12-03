@@ -1,0 +1,270 @@
+{
+  "_readme": "ALL settings of the final mission except the field / zigzag / red zone (skyscan/config.py). drone = MAVLink link, telemetry, GPS gate, timeouts. spool = payload spool servo. mission = camera, loop, gimbal, take-off, abort. qr = YOLO + QR size + matching. register / green_banner / corridor / qr_check / qr_drop / corner4 / blue_banner = one section per step. A key left out keeps its built-in default; a misspelt key or an out-of-range value stops the script. Paths are relative to the final/ folder. Check: python run_mission.py --plan-only",
+
+  "drone": {
+    "conn": "udpout:192.168.144.12:19856",
+    "heartbeat_wait_s": 20.0,
+    "gcs_heartbeat_hz": 1.0,
+
+    "global_position_hz": 5.0,
+    "gps_raw_hz": 2.0,
+    "local_position_hz": 10.0,
+    "sys_status_hz": 2.0,
+
+    "hb_timeout": 2.5,
+    "pos_timeout": 1.0,
+
+    "gps_min_fix": 3,
+    "gps_min_sats": 10,
+    "gps_timeout_s": 60.0,
+
+    "mode_change_timeout_s": 5.0,
+    "arm_timeout_s": 10.0,
+    "takeoff_timeout_s": 30.0,
+    "takeoff_reached_frac": 0.95,
+    "land_timeout_s": 90.0,
+    "rtl_timeout_s": 180.0,
+
+    "dry_run_print_period": 1.0
+  },
+
+  "spool": {
+    "servo_num": 9,
+
+    "pwm_neutral": 1500,
+    "pwm_down": 1100,
+    "pwm_up": 1900,
+    "pwm_min": 1000,
+    "pwm_max": 2000,
+
+    "lower_time_s": 10.0,
+    "settle_s": 3.0,
+    "raise_time_s": 10.0,
+    "max_run_s": 30.0,
+
+    "hb_max_age_s": 2.0,
+    "ack_timeout_s": 0.7,
+    "ack_tries": 3,
+    "test_step_s": 2.0
+  },
+
+  "mission": {
+    "camera": "rtsp://192.168.144.25:8554/main.264",
+    "display": true,
+    "record": "",
+    "log_dir": "logs",
+    "loop_hz": 10.0,
+
+    "takeoff_alt_m": 5.0,
+    "start_hover_s": 3.0,
+    "mission_timeout_s": 1200.0,
+    "abort_action": "land",
+
+    "max_frame_age": 0.3,
+    "camera_lost_abort_s": 5.0,
+    "link_lost_abort_s": 5.0,
+    "preflight_camera_timeout": 30.0,
+
+    "set_gimbal": true,
+    "gimbal_check_s": 1.0,
+    "gimbal_lost_abort_s": 5.0,
+    "gimbal_switch_timeout_s": 10.0,
+
+    "dry_run_heading_deg": -1.0
+  },
+
+  "qr": {
+    "model": "qr/best.pt",
+    "imgsz": 640,
+    "conf": 0.3,
+    "calib": "config/a8mini_calib.json",
+    "qr_size_m": 1.0,
+    "max_reproj_px": 5.0,
+    "max_height_err": 0.4,
+    "image_rotated_180": false,
+    "cam_offset_fwd_m": 0.0,
+    "cam_offset_right_m": 0.0,
+    "ema_alpha": 0.5,
+    "lost_results": 5,
+    "max_result_age": 0.6,
+    "vision_lost_abort_s": 5.0,
+    "reference_exclude_radius_m": 1.5
+  },
+
+  "register": {
+    "max_dist_m": 2.0,
+    "speed": 0.3,
+    "accel": 0.4,
+    "seen_results": 2,
+    "hover_timeout_s": 20.0,
+    "move_timeout_s": 20.0,
+    "on_fail": "land"
+  },
+
+  "green_banner": {
+    "detector_config": "config/green_banner_detector.json",
+    "gimbal_pitch_deg": -45.0,
+    "alt": 5.0,
+    "phase_timeout_s": 120.0,
+
+    "offset_dist_m": 1.5,
+    "offset_left_deg": 45.0,
+    "offset_speed": 0.3,
+    "offset_timeout_s": 20.0,
+
+    "search_speed": 0.8,
+    "search_max_dist": 5.0,
+    "vx_accel": 0.3,
+    "vy_accel": 0.5,
+    "max_ground_range_m": 10.0,
+    "pos_ema_alpha": 0.3,
+
+    "align_dist_m": 5.0,
+    "approach_tol_m": 0.25,
+    "too_close_m": 2.5,
+    "low_align_dist_m": 2.0,
+    "low_too_close_m": 1.0,
+    "approach_speed": 0.3,
+    "backup_speed": 0.2,
+    "kp_approach": 0.5,
+    "approach_timeout_s": 30.0,
+
+    "kp_vy": 0.6,
+    "max_vy": 0.3,
+    "align_deadband_m": 0.03,
+    "align_tol_m": 0.10,
+    "align_frames": 10,
+    "align_timeout_s": 18.0,
+
+    "pass_alt": 2.0,
+    "descend_speed": 0.3,
+    "kp_alt": 0.6,
+    "alt_tol_m": 0.10,
+    "descend_timeout_s": 20.0,
+
+    "pass_speed": 0.8,
+    "pass_beyond_m": 1.0,
+    "kp_pass": 0.8,
+    "min_pass_speed": 0.1,
+    "arrive_tol_m": 0.15,
+    "pass_timeout_s": 30.0,
+    "max_total_dist": 10.0,
+
+    "on_fail": "land"
+  },
+
+  "corridor": {
+    "dist_m": 10.0,
+    "speed": 0.5,
+    "accel": 0.3,
+    "kp_cross": 0.6,
+    "max_vy": 0.3,
+    "arrive_tol_m": 0.15,
+    "timeout_s": 45.0
+  },
+
+  "qr_check": {
+    "trigger_results": 2,
+    "trigger_radius_m": 1.5,
+    "stop_timeout_s": 6.0,
+    "approach_radius_m": 0.5,
+    "approach_speed": 0.6,
+    "kp": 0.5,
+    "accel": 0.5,
+    "approach_timeout_s": 20.0,
+    "check_s": 4.0,
+    "reject_radius_m": 2.0,
+    "return_speed": 0.8,
+    "return_tol_m": 0.3,
+    "return_timeout_s": 30.0,
+    "max_checks": 10
+  },
+
+  "qr_drop": {
+    "kp": 0.4,
+    "deadband_m": 0.05,
+    "max_speed": 0.4,
+    "accel": 0.4,
+    "align_radius_m": 0.15,
+    "align_results": 10,
+    "align_timeout_s": 30.0,
+    "search_timeout_s": 10.0,
+
+    "drop_alt_m": 2.0,
+    "descend_speed": 0.3,
+    "alt_tol_m": 0.15,
+    "descend_timeout_s": 60.0,
+    "drop_hold_s": 1.0,
+
+    "climb_speed": 0.5,
+    "climb_timeout_s": 40.0,
+    "on_fail": "land"
+  },
+
+  "corner4": {
+    "corner": 4,
+    "extra_inset_m": 0.0,
+    "speed": 1.0,
+    "arrive_tol_m": 0.5,
+    "timeout_s": 120.0,
+    "banner_alt_m": 5.0,
+    "descend_speed": 0.4,
+    "alt_tol_m": 0.15,
+    "descend_timeout_s": 40.0,
+    "search_heading_deg": -1.0,
+    "yaw_tol_deg": 5.0,
+    "yaw_timeout_s": 20.0
+  },
+
+  "blue_banner": {
+    "detector_config": "config/blue_banner_detector.json",
+    "gimbal_pitch_deg": -45.0,
+    "alt": 5.0,
+    "phase_timeout_s": 120.0,
+
+    "offset_dist_m": 0.0,
+    "offset_left_deg": 45.0,
+    "offset_speed": 0.3,
+    "offset_timeout_s": 20.0,
+
+    "search_speed": 0.8,
+    "search_max_dist": 5.0,
+    "vx_accel": 0.3,
+    "vy_accel": 0.5,
+    "max_ground_range_m": 10.0,
+    "pos_ema_alpha": 0.3,
+
+    "align_dist_m": 5.0,
+    "approach_tol_m": 0.25,
+    "too_close_m": 2.5,
+    "low_align_dist_m": 2.0,
+    "low_too_close_m": 1.0,
+    "approach_speed": 0.3,
+    "backup_speed": 0.2,
+    "kp_approach": 0.5,
+    "approach_timeout_s": 30.0,
+
+    "kp_vy": 0.6,
+    "max_vy": 0.3,
+    "align_deadband_m": 0.03,
+    "align_tol_m": 0.10,
+    "align_frames": 10,
+    "align_timeout_s": 18.0,
+
+    "pass_alt": 2.0,
+    "descend_speed": 0.3,
+    "kp_alt": 0.6,
+    "alt_tol_m": 0.10,
+    "descend_timeout_s": 20.0,
+
+    "pass_speed": 0.8,
+    "pass_beyond_m": 1.0,
+    "kp_pass": 0.8,
+    "min_pass_speed": 0.1,
+    "arrive_tol_m": 0.15,
+    "pass_timeout_s": 30.0,
+    "max_total_dist": 10.0,
+
+    "on_fail": "continue"
+  }
+}

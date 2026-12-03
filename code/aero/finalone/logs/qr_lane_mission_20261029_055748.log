@@ -1,0 +1,4 @@
+05:57:56.756 WARNING gimbal NOT confirmed at pitch -90.0 deg in 8 s (last reported: -8.0 deg). Check the HM30 link, or set it in the SIYI app.
+05:58:11.005 INFO loading YOLO model C:\Users\jayas\Downloads\aero\best(1).pt
+05:58:13.086 INFO YOLO on GPU: NVIDIA GeForce RTX 3050 6GB Laptop GPU
+05:58:14.182 INFO camera test: q in the window = quit

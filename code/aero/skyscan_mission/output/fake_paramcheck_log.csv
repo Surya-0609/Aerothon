@@ -1,0 +1,9 @@
+t_s,state,leg,leg_kind,lane,x_m,y_m,alt_m,yaw_deg,lat,lon,gs_ms,vx_cmd,vy_cmd,vz_cmd,n_blobs,n_accepted,zones,mode,batt_v,note,decision
+0.00,CLIMB,0,transit,1,-15.007,15.000,4.82,0.0,11.07917480,76.98810920,0.00,0.00,0.00,0.70,0,0,0,GUIDED,16.396,climb to search altitude,
+0.10,CLIMB,0,transit,1,-15.007,15.000,4.97,0.0,11.07917480,76.98810920,0.00,0.00,0.00,0.70,0,0,0,GUIDED,16.396,climb to search altitude,
+0.20,CLIMB,0,transit,1,-15.007,15.000,5.11,0.0,11.07917480,76.98810920,0.00,0.00,0.00,0.70,0,0,0,GUIDED,16.396,climb to search altitude,
+0.31,CLIMB,0,transit,1,-15.007,15.000,5.23,0.0,11.07917480,76.98810920,0.00,0.00,0.00,0.70,0,0,0,GUIDED,16.396,climb to search altitude,
+0.41,CLIMB,0,transit,1,-15.007,15.000,5.34,0.0,11.07917480,76.98810920,0.00,0.00,0.00,0.70,0,0,0,GUIDED,16.396,climb to search altitude,
+0.52,CLIMB,0,transit,1,-15.007,15.000,5.45,0.0,11.07917480,76.98810920,0.00,0.00,0.00,0.70,0,0,0,GUIDED,16.396,climb to search altitude,
+0.62,CLIMB,0,transit,1,-15.007,15.000,5.54,0.0,11.07917480,76.98810920,0.00,0.00,0.00,0.70,0,0,0,GUIDED,16.396,climb to search altitude,
+0.72,CLIMB,0,transit,1,-15.007,15.000,5.63,0.0,11.07917480,76.98810920,0.00,0.00,0.00,0.70,0,0,0,GUIDED,16.396,climb to search altitude,

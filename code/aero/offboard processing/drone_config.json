@@ -1,0 +1,42 @@
+{
+  "_readme": "drone section -> drone_control.py (every script that flies). takeoff_forward_land / takeoff_hover_land sections -> those test scripts (CLI flags override them). Check edits with: python drone_control.py",
+
+  "drone": {
+    "conn": "udpout:192.168.144.12:19856",
+    "heartbeat_wait_s": 20.0,
+    "gcs_heartbeat_hz": 1.0,
+
+    "global_position_hz": 5.0,
+    "gps_raw_hz": 2.0,
+    "local_position_hz": 10.0,
+
+    "hb_timeout": 2.5,
+    "pos_timeout": 1.0,
+
+    "gps_min_fix": 3,
+    "gps_min_sats": 10,
+    "gps_timeout_s": 60.0,
+
+    "mode_change_timeout_s": 5.0,
+    "arm_timeout_s": 10.0,
+    "takeoff_timeout_s": 30.0,
+    "takeoff_reached_frac": 0.95,
+    "land_timeout_s": 90.0,
+
+    "dry_run_print_period": 1.0
+  },
+
+  "takeoff_forward_land": {
+    "alt": 2.0,
+    "forward": 2.0,
+    "speed": 0.5,
+    "pause": 3.0,
+    "move_tol": 0.15,
+    "move_timeout_s": 25.0
+  },
+
+  "takeoff_hover_land": {
+    "alt": 2.0,
+    "hover": 10.0
+  }
+}

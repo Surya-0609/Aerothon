@@ -1,0 +1,213 @@
+{
+  "_readme": [
+    "ALL settings of run_mission.py (final AeroTHON mission), one section per part. The MAVLink link and the payload spool are in ../drone_config.json (sections drone, spool); the field corners in fields.json.",
+    "A key left out keeps its built-in default; a misspelt key or an out-of-range value stops the script. Paths are relative to the final_aerothon folder.",
+    "Check without flying: python run_mission.py --plan-only",
+    "Section qr: target 'apriltag' = the boards are AprilTags (tag_matcher.py: the board with the reference ID), 'qr' = QR codes (qr_hybrid_matcher_fast.py). qr_size_m = edge of the BLACK square of the tag (measured: 1.0 m)."
+  ],
+
+  "mission": {
+    "camera": "rtsp://192.168.144.25:8554/main.264",
+    "log_dir": "logs",
+    "display": true,
+    "corridors": false,
+    "green_skip": true,
+    "blue_skip": false,
+    "alt": 5.0,
+    "start_hover_s": 3.0,
+    "normal_speed": 1.0,
+    "climb_speed": 0.7,
+    "loop_hz": 10.0,
+    "max_frame_age": 0.3,
+    "max_result_age": 1.0,
+    "dry_run_heading_deg": -1.0
+  },
+
+  "start": {
+    "require_throttle_low": true,
+    "throttle_channel": 3,
+    "throttle_low_max_pwm": 1150,
+    "throttle_centre_min_pwm": 1400,
+    "throttle_centre_max_pwm": 1600,
+    "max_start_dist_m": 100.0
+  },
+
+  "gimbal": {
+    "set_gimbal": true,
+    "siyi_yaw_positive_left": false,
+    "gimbal_check_s": 1.0,
+    "gimbal_tol_deg": 5.0,
+    "gimbal_switch_timeout_s": 10.0
+  },
+
+  "reference": {
+    "_readme": "ref_latlon [lat, lon]: after take-off the drone flies to this GPS point at mission alt and takes the reference QR there. [] = ref_dist_m along the nose instead.",
+    "ref_latlon": [],
+    "ref_dist_m": 1.0,
+    "ref_settle_s": 1.0,
+    "register_timeout_s": 20.0,
+    "exclude_radius_m": 1.5
+  },
+
+  "green_banner": {
+    "h_lo": 60, "h_hi": 82, "s_lo": 120, "s_hi": 255, "v_lo": 40, "v_hi": 255,
+    "board_length_m": 3.45,
+    "board_width_m": 0.254,
+    "look_left_deg": 0.0,
+    "gimbal_pitch_deg": -45.0,
+    "search_alt_m": 5.0,
+    "shift_dist_m": 1.0,
+    "shift_left_deg": 45.0,
+    "search_dist_m": 3.5,
+    "search_speed": 0.3,
+    "search_end_wait_s": 2.0,
+    "pass_alt": 2.0,
+    "descend_speed": 0.3,
+    "align_tol_m": 0.10,
+    "align_frames": 10,
+    "align_timeout_s": 30.0,
+    "forward_dist_m": 7.0,
+    "forward_speed": 1.0
+  },
+
+  "green_corridor": {
+    "_readme": "Entry corridor by GPS waypoints (no board alignment). After the reference QR: at 5 m straight to the start (start_latlon, [] = WP1; entry_before_m 0 = descend AT the start), minimal alignment (align: the green board is detected with the camera straight down during the last look_start_m of the flight to the start; its sideways offset from the corridor line shifts every waypoint, max max_shift_m; measured by the arrival -> straight on, else a short hover at look_alt_m, 0 = arrival height), down to alt_m, waypoints in AUTO (walls: lidar avoidance in Mission Planner), exit_extra_m straight on, climb to the lanes. enabled false = the green_banner board detection instead. Waypoint radius on ArduCopter = WPNAV_RADIUS (set 200-250 cm in Mission Planner).",
+    "enabled": true,
+    "waypoints": [[13.1705832, 77.5331213], [13.1705891, 77.5330831], [13.1706022, 77.5330335]],
+    "start_latlon": [],
+    "entry_before_m": 0.0,
+    "alt_m": 1.6,
+    "speed": 0.7,
+    "wp_radius_m": 2.25,
+    "descend_speed": 0.3,
+    "exit_extra_m": 1.0,
+    "timeout_s": 120.0,
+    "align": false,
+    "look_start_m": 8.0,
+    "look_alt_m": 0.0,
+    "look_timeout_s": 10.0,
+    "max_shift_m": 2.0,
+    "board_offset_m": 0.0
+  },
+
+  "blue_corridor": {
+    "_readme": "Exit corridor by GPS waypoints. After the payload drop (or the last lane): at 10 m straight to the start (WP1), minimal alignment with the blue board (as green), down to alt_m, waypoints in AUTO, exit_extra_m straight on, RTL. enabled false = corner 4 + the blue_banner board detection instead.",
+    "enabled": true,
+    "waypoints": [[13.1706616, 77.5330496], [13.1706492, 77.5331059], [13.1706342, 77.5331448]],
+    "start_latlon": [],
+    "entry_before_m": 0.0,
+    "alt_m": 1.6,
+    "speed": 0.7,
+    "wp_radius_m": 2.25,
+    "descend_speed": 0.3,
+    "exit_extra_m": 1.0,
+    "timeout_s": 120.0,
+    "align": false,
+    "look_start_m": 8.0,
+    "look_alt_m": 0.0,
+    "look_timeout_s": 10.0,
+    "max_shift_m": 2.0,
+    "board_offset_m": 0.0
+  },
+
+  "zigzag": {
+    "field": "competition",
+    "lane_start_edge": "3",
+    "lane_start_corner": "LEFT",
+    "lane_count": 3,
+    "search_alt_m": 10.0,
+    "lane_speed": 1.5,
+    "fence_buffer_m": 3.0,
+    "lane_overlap": 0.25,
+    "camera_usable_fraction": 0.9,
+    "wp_accept_m": 0.5,
+    "wp_arrive_m": 0.3,
+    "corner4_inset_m": 3.0,
+    "plan_dir": "plan"
+  },
+
+  "red_zone": {
+    "red_enabled": true,
+    "red_zone_profile": "competition",
+    "red_lookahead_m": 8.0,
+    "red_stop_before_m": 0.75,
+    "red_dash_speed": 4.5,
+    "red_decel": 2.0,
+    "red_clear_after_m": 1.0,
+    "red_every": 2
+  },
+
+  "qr": {
+    "target": "apriltag",
+    "tag_family": "36h11",
+    "tag_reject_frames": 2,
+    "model": "weights.pt",
+    "conf": 0.3,
+    "vision_max_boxes": 3,
+    "batch_reject_grid": 0.70,
+    "batch_reject_min_frames": 5,
+    "batch_reject_frac": 0.8,
+    "qr_size_m": 1.0,
+    "max_reproj_px": 5.0,
+    "max_height_err": 0.4,
+    "trigger_results": 2,
+    "trigger_radius_m": 1.5,
+    "qr_in_fence_margin_m": 0.5,
+    "stop_s": 1.0,
+    "approach_speed": 0.5,
+    "approach_radius_m": 0.4,
+    "approach_timeout_s": 20.0,
+    "check_s": 4.0,
+    "reject_radius_m": 1.5,
+    "max_checks": 10,
+    "return_speed": 1.0,
+    "return_tol_m": 0.4,
+    "align_radius_m": 0.25,
+    "align_results": 10,
+    "align_timeout_s": 40.0,
+    "align_lost_s": 3.0,
+    "realign_radius_m": 0.5,
+    "search_timeout_s": 10.0,
+    "kp": 0.4,
+    "deadband_m": 0.05,
+    "max_speed": 0.5,
+    "accel": 0.5,
+    "ema_alpha": 0.5,
+    "lost_results": 5
+  },
+
+  "drop": {
+    "drop_alt_m": 5.0,
+    "drop_descend_speed": 0.4,
+    "drop_hold_s": 2.0
+  },
+
+  "blue_banner": {
+    "_readme": "After the drop (or the last lane): at 10 m to start_latlon, down to search_alt_m, nose to heading_deg, search + align on the board (camera ahead, 45 deg down), straight down to pass_alt, pass_wps waypoints straight along the nose, the last one forward_dist_m (7 m) ahead of the aligned position (pass_end_latlon [lat, lon] = on the line to that point instead), flown in AUTO with the flight controller lidar avoidance, then RTL. Board not found / not aligned -> RTL.",
+    "h_lo": 100, "h_hi": 135, "s_lo": 120, "s_hi": 255, "v_lo": 40, "v_hi": 255,
+    "board_length_m": 3.45,
+    "board_width_m": 0.254,
+    "look_left_deg": 0.0,
+    "gimbal_pitch_deg": -45.0,
+    "search_alt_m": 6.5,
+    "shift_dist_m": 1.0,
+    "shift_left_deg": 45.0,
+    "search_dist_m": 3.5,
+    "search_speed": 0.3,
+    "search_end_wait_s": 2.0,
+    "pass_alt": 1.6,
+    "descend_speed": 0.3,
+    "align_tol_m": 0.10,
+    "align_frames": 10,
+    "align_timeout_s": 30.0,
+    "forward_dist_m": 7.0,
+    "forward_speed": 0.7,
+    "start_latlon": [13.170650, 77.533062],
+    "heading_deg": 134.7,
+    "pass_auto": true,
+    "pass_wps": 2,
+    "pass_end_latlon": [],
+    "pass_max_m": 25.0,
+    "pass_timeout_s": 90.0
+  }
+}

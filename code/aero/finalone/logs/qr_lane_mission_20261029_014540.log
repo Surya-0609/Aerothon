@@ -1,0 +1,31 @@
+01:45:40.734 INFO plan: fence 10.0 x 5.0 m, 2 lanes 2.50 m apart; camera sees the whole QR up to 2.28 m to each side at 5.0 m (needed 1.25 m)
+01:45:40.734 INFO plan: 26 waypoints, 22.5 m, about 45 s of flying; take-off point 3.0 m from the fence
+01:45:40.734 INFO take-off (simulated) at 11.0788676, 76.9887789, heading 90.0 deg
+01:45:40.735 INFO   WP   0 takeoff   N  +0.00 E  +0.00  11.0788676 76.9887789  stop
+01:45:40.735 INFO   WP   1 register  N  +0.00 E  +1.00  11.0788676 76.9887881  stop
+01:45:40.735 INFO   WP   2 transit   N  -0.00 E  +2.00  11.0788676 76.9887972
+01:45:40.735 INFO   WP   3 transit   N  -0.00 E  +3.00  11.0788676 76.9888064
+01:45:40.735 INFO   WP   4 transit   N  -0.00 E  +4.00  11.0788676 76.9888156  stop
+01:45:40.735 INFO   WP   5 lane1     N  -0.00 E  +4.89  11.0788676 76.9888237  search
+01:45:40.735 INFO   WP   6 lane1     N  -0.00 E  +5.78  11.0788676 76.9888318  search
+01:45:40.735 INFO   WP   7 lane1     N  -0.00 E  +6.67  11.0788676 76.9888400  search
+01:45:40.736 INFO   WP   8 lane1     N  -0.00 E  +7.56  11.0788676 76.9888481  search
+01:45:40.736 INFO   WP   9 lane1     N  -0.00 E  +8.45  11.0788676 76.9888563  search
+01:45:40.736 INFO   WP  10 lane1     N  -0.00 E  +9.34  11.0788676 76.9888644  search
+01:45:40.736 INFO   WP  11 lane1     N  -0.00 E +10.23  11.0788676 76.9888726  search
+01:45:40.736 INFO   WP  12 lane1     N  -0.00 E +11.12  11.0788676 76.9888807  search
+01:45:40.736 INFO   WP  13 lane1     N  -0.00 E +12.01  11.0788676 76.9888888  stop  search
+01:45:40.736 INFO   WP  14 change1   N  -0.83 E +12.01  11.0788601 76.9888888  search
+01:45:40.736 INFO   WP  15 change1   N  -1.67 E +12.01  11.0788526 76.9888888  search
+01:45:40.736 INFO   WP  16 change1   N  -2.50 E +12.01  11.0788451 76.9888888  stop  search
+01:45:40.736 INFO   WP  17 lane2     N  -2.50 E +11.12  11.0788451 76.9888807  search
+01:45:40.736 INFO   WP  18 lane2     N  -2.50 E +10.23  11.0788451 76.9888726  search
+01:45:40.736 INFO   WP  19 lane2     N  -2.50 E  +9.34  11.0788451 76.9888644  search
+01:45:40.736 INFO   WP  20 lane2     N  -2.50 E  +8.45  11.0788451 76.9888563  search
+01:45:40.736 INFO   WP  21 lane2     N  -2.50 E  +7.56  11.0788451 76.9888481  search
+01:45:40.736 INFO   WP  22 lane2     N  -2.50 E  +6.67  11.0788451 76.9888400  search
+01:45:40.736 INFO   WP  23 lane2     N  -2.50 E  +5.78  11.0788451 76.9888318  search
+01:45:40.737 INFO   WP  24 lane2     N  -2.50 E  +4.89  11.0788451 76.9888237  search
+01:45:40.737 INFO   WP  25 lane2     N  -2.50 E  +4.00  11.0788451 76.9888156  stop  search
+01:45:40.759 INFO plan written to C:\Users\jayas\Downloads\aero\finalone\plan (qr_lane_mission.waypoints, qr_lane_fence.waypoints, qr_lane_waypoints.csv, qr_lane_plan.png)
+01:45:40.760 INFO PLAN CHECK PASSED

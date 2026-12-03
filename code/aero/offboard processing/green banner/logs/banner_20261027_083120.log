@@ -1,0 +1,18 @@
+08:31:20.961 INFO config: {"conn": "", "camera": "rtsp://192.168.144.25:8554/main.264", "frame_width": 1280, "frame_height": 720, "loop_video": false, "detector_config": "C:\\Users\\jayas\\Downloads\\aero\\offboard processing\\green banner\\ground_banner_detector.json", "set_gimbal": true, "gimbal_pitch_deg": -45.0, "gimbal_check_s": 1.0, "gimbal_lost_abort_s": 5.0, "alt": 5.0, "loop_hz": 10.0, "mission_timeout_s": 120.0, "max_frame_age": 0.3, "camera_lost_abort_s": 5.0, "hb_timeout": 2.5, "pos_timeout": 1.0, "link_lost_abort_s": 5.0, "preflight_camera_timeout": 30.0, "confirm_frames": 3, "lost_frames": 5, "ema_alpha": 0.4, "search_hold_s": 3.0, "search_yaw_rate_dps": 10.0, "search_max_yaw_deg": 60.0, "search_timeout_s": 60.0, "correction": "vy", "kp_vy": 0.6, "kp_yaw_dps": 20.0, "deadband": 0.04, "max_vy": 0.3, "max_yaw_rate_dps": 15.0, "vy_accel": 0.5, "yaw_accel_dps2": 30.0, "align_threshold": 0.08, "align_frames": 10, "align_timeout_s": 18.0, "forward_speed": 0.5, "vx_accel": 0.3, "forward_realign_offset": 0.35, "forward_max_dist": 15.0, "forward_max_time_s": 40.0, "stop_width_frac": 0.6, "banner_width_m": 0.9, "stop_distance_m": 1.0, "camera_hfov_deg": 81.0, "near_loss_is_arrival": true, "arrival_width_frac": 0.3, "done_hold_s": 1.0, "end_action": "land", "abort_action": "land", "log_dir": "C:\\Users\\jayas\\Downloads\\aero\\offboard processing\\green banner\\logs", "record": "", "display": true, "dry_run": true, "calib": "C:\\Users\\jayas\\Downloads\\aero\\a8mini_calib.json", "banner_depth_m": 0.45, "offset_dist_m": 1.5, "offset_left_deg": 45.0, "offset_speed": 0.3, "offset_timeout_s": 20.0, "search_speed": 0.8, "search_max_dist": 5.0, "max_ground_range_m": 10.0, "pos_ema_alpha": 0.3, "align_dist_m": 5.0, "approach_tol_m": 0.25, "too_close_m": 2.5, "low_align_dist_m": 2.0, "low_too_close_m": 1.0, "approach_speed": 0.3, "backup_speed": 0.2, "kp_approach": 0.5, "approach_timeout_s": 30.0, "align_deadband_m": 0.03, "align_tol_m": 0.1, "pass_alt": 2.0, "descend_speed": 0.3, "kp_alt": 0.6, "alt_tol_m": 0.1, "descend_timeout_s": 20.0, "pass_speed": 0.8, "pass_beyond_m": 1.0, "kp_pass": 0.8, "min_pass_speed": 0.1, "arrive_tol_m": 0.15, "pass_timeout_s": 30.0, "max_total_dist": 10.0}
+08:31:21.011 INFO camera calibration C:\Users\jayas\Downloads\aero\a8mini_calib.json (1920x1080)
+08:31:21.011 INFO STATE PREFLIGHT: DRY-RUN (nothing is sent)
+08:31:29.583 WARNING gimbal NOT confirmed at pitch -45.0 deg in 8 s (last reported: no reply). Check the HM30 link, or set it in the SIYI app.
+08:31:29.583 INFO opening camera 'rtsp://192.168.144.25:8554/main.264'
+08:31:59.599 ERROR error
+Traceback (most recent call last):
+  File "C:\Users\jayas\Downloads\aero\offboard processing\green banner\ground_banner_pass.py", line 572, in main
+    m.run()
+  File "C:\Users\jayas\Downloads\aero\offboard processing\green banner\green_banner_align.py", line 448, in run
+    self.preflight()
+  File "C:\Users\jayas\Downloads\aero\offboard processing\green banner\ground_banner_pass.py", line 351, in preflight
+    super().preflight()
+  File "C:\Users\jayas\Downloads\aero\offboard processing\green banner\green_banner_align.py", line 410, in preflight
+    raise Abort(f"camera: no frame in {c.preflight_camera_timeout} s ({self.cam.error})")
+green_banner_align.Abort: camera: no frame in 30.0 s (None)
+08:31:59.608 ERROR ABORT: Abort('camera: no frame in 30.0 s (None)')
+08:31:59.729 INFO per-frame log: C:\Users\jayas\Downloads\aero\offboard processing\green banner\logs\banner_20261027_083120.csv
